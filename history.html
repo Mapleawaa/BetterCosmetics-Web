@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>分析历史 - BetterCosmetics</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/history.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="container">
+            <div class="brand">
+                <span class="brand-icon">🧴</span>
+                <span class="brand-text">BetterCosmetics</span>
+            </div>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="analyze.html">智能分析</a></li>
+                <li><a href="history.html" class="active">分析历史</a></li>
+                <li><a href="profile.html">个人中心</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="main-content">
+        <!-- 页面标题 -->
+        <section class="page-header">
+            <div class="container">
+                <h1 class="page-title">分析历史</h1>
+                <p class="page-subtitle">查看您的护肤品分析记录，追踪护肤历程</p>
+            </div>
+        </section>
+
+        <!-- 筛选和搜索 -->
+        <section class="filter-section">
+            <div class="container">
+                <div class="filter-controls">
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="搜索产品名称或品牌..." class="search-input">
+                        <button class="search-btn">
+                            <span class="search-icon">🔍</span>
+                        </button>
+                    </div>
+                    
+                    <div class="filter-options">
+                        <select id="category-filter" class="filter-select">
+                            <option value="all">全部分类</option>
+                            <option value="cleanser">洁面</option>
+                            <option value="toner">爽肤水</option>
+                            <option value="serum">精华</option>
+                            <option value="moisturizer">面霜</option>
+                            <option value="sunscreen">防晒</option>
+                            <option value="mask">面膜</option>
+                        </select>
+                        
+                        <select id="score-filter" class="filter-select">
+                            <option value="all">全部评分</option>
+                            <option value="excellent">优秀 (90-100)</option>
+                            <option value="good">良好 (80-89)</option>
+                            <option value="fair">一般 (70-79)</option>
+                            <option value="poor">较差 (60-69)</option>
+                        </select>
+                        
+                        <select id="date-filter" class="filter-select">
+                            <option value="all">全部时间</option>
+                            <option value="week">最近一周</option>
+                            <option value="month">最近一月</option>
+                            <option value="quarter">最近三月</option>
+                            <option value="year">最近一年</option>
+                        </select>
+                    </div>
+                    
+                    <div class="view-options">
+                        <button class="view-btn active" data-view="grid">
+                            <span class="view-icon">⊞</span>
+                        </button>
+                        <button class="view-btn" data-view="list">
+                            <span class="view-icon">☰</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 统计概览 -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="total-analyses">24</div>
+                            <div class="stat-label">总分析次数</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="avg-score">85.2</div>
+                            <div class="stat-label">平均评分</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="excellent-count">8</div>
+                            <div class="stat-label">优秀产品</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">⚠️</div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="concern-count">3</div>
+                            <div class="stat-label">需注意产品</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 历史记录列表 -->
+        <section class="history-section">
+            <div class="container">
+                <div class="history-header">
+                    <h2>分析记录</h2>
+                    <div class="sort-options">
+                        <select id="sort-select" class="sort-select">
+                            <option value="date-desc">按时间降序</option>
+                            <option value="date-asc">按时间升序</option>
+                            <option value="score-desc">按评分降序</option>
+                            <option value="score-asc">按评分升序</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="history-list" id="history-list">
+                    <!-- 历史记录项将通过JavaScript动态生成 -->
+                </div>
+                
+                <div class="load-more-section">
+                    <button class="btn-secondary" id="load-more-btn">加载更多</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 空状态 -->
+        <div class="empty-state" id="empty-state" style="display: none;">
+            <div class="empty-icon">📝</div>
+            <h3>暂无分析记录</h3>
+            <p>开始您的第一次护肤品分析吧！</p>
+            <a href="analyze.html" class="btn-primary">立即分析</a>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BetterCosmetics</h3>
+                    <p>让每一次护肤都更科学</p>
+                </div>
+                <div class="footer-section">
+                    <h4>产品功能</h4>
+                    <ul>
+                        <li><a href="analyze.html">成分分析</a></li>
+                        <li><a href="history.html">历史记录</a></li>
+                        <li><a href="profile.html">个人中心</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>帮助支持</h4>
+                    <ul>
+                        <li><a href="#">使用指南</a></li>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>关于我们</h4>
+                    <ul>
+                        <li><a href="#">公司介绍</a></li>
+                        <li><a href="#">隐私政策</a></li>
+                        <li><a href="#">服务条款</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BetterCosmetics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 详情模态框 -->
+    <div class="modal" id="detail-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">分析详情</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- 详情内容将通过JavaScript动态生成 -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary modal-close">关闭</button>
+                <button class="btn-primary" id="reanalyze-btn">重新分析</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/animations.js"></script>
+    <script src="scripts/history.js"></script>
+</body>
+</html>

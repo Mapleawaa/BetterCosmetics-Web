@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - BetterCosmetics</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/profile.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">🧴</span>
+                <span class="brand-text">BetterCosmetics</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">首页</a>
+                </li>
+                <li class="nav-item">
+                    <a href="analyze.html" class="nav-link">智能分析</a>
+                </li>
+                <li class="nav-item">
+                    <a href="history.html" class="nav-link">分析历史</a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link active">个人中心</a>
+                </li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="main-content">
+        <!-- 用户信息卡片 -->
+        <section class="profile-header">
+            <div class="container">
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <div class="avatar-circle">
+                            <span class="avatar-text">美</span>
+                        </div>
+                        <button class="avatar-edit-btn">📷</button>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <h1 class="profile-name">美妆达人</h1>
+                        <p class="profile-subtitle">护肤爱好者 · 成分党</p>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">24</span>
+                                <span class="stat-label">分析次数</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">85.2</span>
+                                <span class="stat-label">平均评分</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">15</span>
+                                <span class="stat-label">收藏产品</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="btn-primary" id="edit-profile-btn">编辑资料</button>
+                        <button class="btn-secondary" id="settings-btn">设置</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 功能导航 -->
+        <section class="feature-nav">
+            <div class="container">
+                <div class="nav-tabs">
+                    <button class="tab-btn active" data-tab="overview">概览</button>
+                    <button class="tab-btn" data-tab="skin-profile">肌肤档案</button>
+                    <button class="tab-btn" data-tab="favorites">收藏夹</button>
+                    <button class="tab-btn" data-tab="achievements">成就</button>
+                    <button class="tab-btn" data-tab="settings">设置</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 标签页内容 -->
+        <section class="tab-content">
+            <div class="container">
+                <!-- 概览标签页 -->
+                <div class="tab-panel active" id="overview-panel">
+                    <div class="overview-grid">
+                        <!-- 最近分析 -->
+                        <div class="overview-card">
+                            <div class="card-header">
+                                <h3>最近分析</h3>
+                                <a href="history.html" class="view-all-link">查看全部</a>
+                            </div>
+                            <div class="recent-analyses" id="recent-analyses">
+                                <!-- 通过JavaScript动态生成 -->
+                            </div>
+                        </div>
+                        
+                        <!-- 肌肤状态 -->
+                        <div class="overview-card">
+                            <div class="card-header">
+                                <h3>肌肤状态</h3>
+                                <button class="update-btn" id="update-skin-btn">更新</button>
+                            </div>
+                            <div class="skin-status">
+                                <div class="status-item">
+                                    <span class="status-label">肌肤类型</span>
+                                    <span class="status-value">混合性肌肤</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">主要问题</span>
+                                    <span class="status-value">T区出油、两颊干燥</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">敏感程度</span>
+                                    <span class="status-value sensitive-low">轻度敏感</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">护肤目标</span>
+                                    <span class="status-value">控油保湿、抗衰老</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 推荐产品 -->
+                        <div class="overview-card full-width">
+                            <div class="card-header">
+                                <h3>为您推荐</h3>
+                                <span class="recommendation-note">基于您的肌肤档案</span>
+                            </div>
+                            <div class="recommendations-grid" id="recommendations-grid">
+                                <!-- 通过JavaScript动态生成 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 肌肤档案标签页 -->
+                <div class="tab-panel" id="skin-profile-panel">
+                    <div class="skin-profile-content">
+                        <div class="profile-form">
+                            <div class="form-section">
+                                <h3>基本信息</h3>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>年龄范围</label>
+                                        <select id="age-range">
+                                            <option value="18-25">18-25岁</option>
+                                            <option value="26-35" selected>26-35岁</option>
+                                            <option value="36-45">36-45岁</option>
+                                            <option value="46+">46岁以上</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>性别</label>
+                                        <select id="gender">
+                                            <option value="female" selected>女性</option>
+                                            <option value="male">男性</option>
+                                            <option value="other">其他</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>肌肤类型</h3>
+                                <div class="skin-type-selector">
+                                    <div class="skin-type-option" data-type="dry">
+                                        <div class="type-icon">🏜️</div>
+                                        <div class="type-name">干性肌肤</div>
+                                        <div class="type-desc">缺水缺油，容易紧绷</div>
+                                    </div>
+                                    <div class="skin-type-option" data-type="oily">
+                                        <div class="type-icon">💧</div>
+                                        <div class="type-name">油性肌肤</div>
+                                        <div class="type-desc">出油旺盛，毛孔粗大</div>
+                                    </div>
+                                    <div class="skin-type-option selected" data-type="combination">
+                                        <div class="type-icon">⚖️</div>
+                                        <div class="type-name">混合性肌肤</div>
+                                        <div class="type-desc">T区油腻，两颊干燥</div>
+                                    </div>
+                                    <div class="skin-type-option" data-type="sensitive">
+                                        <div class="type-icon">🌸</div>
+                                        <div class="type-name">敏感性肌肤</div>
+                                        <div class="type-desc">容易过敏，需温和护理</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>肌肤问题</h3>
+                                <div class="skin-concerns">
+                                    <div class="concern-tag selected" data-concern="oily-t-zone">T区出油</div>
+                                    <div class="concern-tag selected" data-concern="dry-cheeks">两颊干燥</div>
+                                    <div class="concern-tag" data-concern="acne">痘痘</div>
+                                    <div class="concern-tag" data-concern="blackheads">黑头</div>
+                                    <div class="concern-tag" data-concern="large-pores">毛孔粗大</div>
+                                    <div class="concern-tag" data-concern="dark-spots">色斑</div>
+                                    <div class="concern-tag" data-concern="fine-lines">细纹</div>
+                                    <div class="concern-tag" data-concern="dullness">暗沉</div>
+                                    <div class="concern-tag" data-concern="redness">泛红</div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>护肤目标</h3>
+                                <div class="skincare-goals">
+                                    <div class="goal-tag selected" data-goal="oil-control">控油</div>
+                                    <div class="goal-tag selected" data-goal="moisturizing">保湿</div>
+                                    <div class="goal-tag selected" data-goal="anti-aging">抗衰老</div>
+                                    <div class="goal-tag" data-goal="whitening">美白</div>
+                                    <div class="goal-tag" data-goal="acne-treatment">祛痘</div>
+                                    <div class="goal-tag" data-goal="pore-minimizing">收缩毛孔</div>
+                                    <div class="goal-tag" data-goal="sensitive-care">敏感修护</div>
+                                    <div class="goal-tag" data-goal="firming">紧致</div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button class="btn-primary" id="save-profile-btn">保存档案</button>
+                                <button class="btn-secondary" id="reset-profile-btn">重置</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 收藏夹标签页 -->
+                <div class="tab-panel" id="favorites-panel">
+                    <div class="favorites-content">
+                        <div class="favorites-header">
+                            <h3>我的收藏</h3>
+                            <div class="favorites-filter">
+                                <select id="favorites-category">
+                                    <option value="all">全部分类</option>
+                                    <option value="cleanser">洁面</option>
+                                    <option value="toner">爽肤水</option>
+                                    <option value="serum">精华</option>
+                                    <option value="moisturizer">面霜</option>
+                                    <option value="sunscreen">防晒</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="favorites-grid" id="favorites-grid">
+                            <!-- 通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 成就标签页 -->
+                <div class="tab-panel" id="achievements-panel">
+                    <div class="achievements-content">
+                        <div class="achievements-header">
+                            <h3>我的成就</h3>
+                            <p>解锁更多护肤知识，获得专属徽章</p>
+                        </div>
+                        <div class="achievements-grid" id="achievements-grid">
+                            <!-- 通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 设置标签页 -->
+                <div class="tab-panel" id="settings-panel">
+                    <div class="settings-content">
+                        <div class="settings-section">
+                            <h3>通知设置</h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">分析完成通知</div>
+                                    <div class="setting-desc">当分析完成时接收通知</div>
+                                </div>
+                                <div class="setting-control">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">新产品推荐</div>
+                                    <div class="setting-desc">接收个性化产品推荐</div>
+                                </div>
+                                <div class="setting-control">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">护肤提醒</div>
+                                    <div class="setting-desc">定时护肤步骤提醒</div>
+                                </div>
+                                <div class="setting-control">
+                                    <label class="switch">
+                                        <input type="checkbox">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-section">
+                            <h3>隐私设置</h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">数据分析</div>
+                                    <div class="setting-desc">允许使用数据改善服务</div>
+                                </div>
+                                <div class="setting-control">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <div class="setting-title">个性化推荐</div>
+                                    <div class="setting-desc">基于使用习惯提供推荐</div>
+                                </div>
+                                <div class="setting-control">
+                                    <label class="switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-section">
+                            <h3>账户管理</h3>
+                            <div class="account-actions">
+                                <button class="btn-secondary">导出数据</button>
+                                <button class="btn-secondary">清除缓存</button>
+                                <button class="btn-danger">删除账户</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BetterCosmetics</h3>
+                    <p>让每一次护肤都更科学</p>
+                </div>
+                <div class="footer-section">
+                    <h4>产品功能</h4>
+                    <ul>
+                        <li><a href="analyze.html">成分分析</a></li>
+                        <li><a href="history.html">历史记录</a></li>
+                        <li><a href="profile.html">个人中心</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>帮助支持</h4>
+                    <ul>
+                        <li><a href="#">使用指南</a></li>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>关于我们</h4>
+                    <ul>
+                        <li><a href="#">公司介绍</a></li>
+                        <li><a href="#">隐私政策</a></li>
+                        <li><a href="#">服务条款</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BetterCosmetics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/animations.js"></script>
+    <script src="scripts/profile.js"></script>
+</body>
+</html>

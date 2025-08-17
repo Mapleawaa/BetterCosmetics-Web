@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成分识别校对 - BetterCosmetics</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/ocr-correction.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="container">
+            <div class="brand">
+                <span class="brand-icon">🧴</span>
+                <span class="brand-text">BetterCosmetics</span>
+            </div>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="analyze.html" class="active">智能分析</a></li>
+                <li><a href="history.html">分析历史</a></li>
+                <li><a href="profile.html">个人中心</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="correction-main">
+        <div class="container">
+            <div class="correction-header">
+                <h1>成分识别校对</h1>
+                <p>请检查并修正OCR识别的成分信息</p>
+            </div>
+
+            <div class="correction-content">
+                <!-- 原始图片预览 -->
+                <div class="image-preview">
+                    <h3>原始图片</h3>
+                    <div class="image-container">
+                        <img id="original-image" src="" alt="原始成分图片">
+                    </div>
+                </div>
+
+                <!-- 识别结果编辑区 -->
+                <div class="text-correction">
+                    <h3>识别结果</h3>
+                    <div class="correction-tools">
+                        <button id="ai-correct-btn" class="btn btn-secondary">
+                            <span class="icon">🤖</span>
+                            AI智能校对
+                        </button>
+                        <button id="clear-btn" class="btn btn-outline">
+                            <span class="icon">🗑️</span>
+                            清空重写
+                        </button>
+                    </div>
+                    <textarea id="ingredients-text" placeholder="请输入或编辑产品成分列表..." rows="15"></textarea>
+                    <div class="text-stats">
+                        <span id="char-count">0</span> 字符
+                    </div>
+                </div>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="correction-actions">
+                <button id="back-btn" class="btn btn-outline">
+                    <span class="icon">←</span>
+                    重新拍照
+                </button>
+                <button id="confirm-btn" class="btn btn-primary">
+                    <span class="icon">✓</span>
+                    确认并分析
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- AI校对加载提示 -->
+    <div id="ai-loading" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>AI正在智能校对中...</p>
+        </div>
+    </div>
+
+    <!-- 提示消息 -->
+    <div id="notification" class="notification" style="display: none;"></div>
+
+    <script src="scripts/ocr-correction.js"></script>
+</body>
+</html>

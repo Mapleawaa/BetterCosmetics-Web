@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成分分析 - BetterCosmetics</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/analyze.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="index.html" class="logo">BetterCosmetics</a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">首页</a>
+                <a href="analyze.html" class="nav-link active">开始分析</a>
+                <a href="history.html" class="nav-link">历史记录</a>
+                <a href="profile.html" class="nav-link">个人中心</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- 分析向导 -->
+        <div class="analyze-wizard">
+            <!-- 步骤指示器 -->
+            <div class="step-indicator">
+                <div class="step-item active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">输入成分</div>
+                </div>
+                <div class="step-item" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">描述需求</div>
+                </div>
+                <div class="step-item" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">获得报告</div>
+                </div>
+            </div>
+
+            <!-- 步骤1: 输入成分 -->
+            <div class="step-content active" id="step1">
+                <div class="step-header">
+                    <h2>输入产品成分</h2>
+                    <p>选择一种方式来获取产品的成分信息</p>
+                </div>
+
+                <div class="input-methods">
+                    <div class="input-method active" data-method="manual">
+                        <div class="method-icon">✍️</div>
+                        <div class="method-title">手动输入</div>
+                        <div class="method-desc">直接输入成分列表</div>
+                    </div>
+                    <div class="input-method" data-method="photo">
+                        <div class="method-icon">📷</div>
+                        <div class="method-title">拍照识别</div>
+                        <div class="method-desc">OCR智能识别</div>
+                    </div>
+                    <div class="input-method" data-method="paste">
+                        <div class="method-icon">📋</div>
+                        <div class="method-title">粘贴备案</div>
+                        <div class="method-desc">备案信息查询</div>
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <!-- 手动输入 -->
+                    <div class="input-panel active" id="manual-panel">
+                        <textarea 
+                            id="manual-ingredient-input"
+                            class="ingredient-input" 
+                            placeholder="请输入化妆品成分列表，每个成分用逗号或换行分隔，例如：&#10;&#10;水、甘油、透明质酸钠、烟酰胺、维生素E、苯氧乙醇、香精..."
+                            rows="8"></textarea>
+                        <div class="input-tips">
+                            <div class="tip-item">
+                                <span class="tip-icon">💡</span>
+                                <span>支持中英文成分名称</span>
+                            </div>
+                            <div class="tip-item">
+                                <span class="tip-icon">🔍</span>
+                                <span>系统会自动识别和标准化成分名称</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 拍照识别 -->
+                    <div class="input-panel" id="photo-panel">
+                        <div class="photo-upload-area">
+                            <div class="upload-placeholder">
+                                <div class="upload-icon">📸</div>
+                                <div class="upload-text">
+                                    <h3>拍照或上传图片</h3>
+                                    <p>支持JPG、PNG格式，建议图片清晰、光线充足</p>
+                                </div>
+                                <button class="upload-btn">选择图片</button>
+                            </div>
+                            <input type="file" id="photo-input" accept="image/*" style="display: none;">
+                        </div>
+                        <div class="photo-tips">
+                            <h4>拍照建议：</h4>
+                            <ul>
+                                <li>确保成分表清晰可见</li>
+                                <li>避免反光和阴影</li>
+                                <li>保持相机稳定</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 粘贴备案 -->
+                    <div class="input-panel" id="paste-panel">
+                        <textarea 
+                            id="ingredient-input"
+                            class="ingredient-input" 
+                            placeholder="请粘贴产品备案信息或从官方渠道复制的完整成分列表...&#10;&#10;支持从以下来源复制：&#10;• 国家药监局备案信息&#10;• 品牌官网产品页面&#10;• 电商平台详情页"
+                            rows="8"></textarea>
+                        <div class="paste-tips">
+                            <div class="tip-item">
+                                <span class="tip-icon">📋</span>
+                                <span>支持直接粘贴备案号查询</span>
+                            </div>
+                            <div class="tip-item">
+                                <span class="tip-icon">🔗</span>
+                                <span>可粘贴产品链接自动解析</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-actions">
+                    <button class="btn-prev btn-secondary" disabled>上一步</button>
+                    <button class="btn-next btn-primary">下一步</button>
+                </div>
+            </div>
+
+            <!-- 步骤2: 描述需求 -->
+            <div class="step-content" id="step2">
+                <div class="step-header">
+                    <h2>描述您的护肤需求</h2>
+                    <p>告诉我们您的肤质和护肤目标，获得更精准的分析</p>
+                </div>
+
+                <div class="needs-form">
+                    <!-- 肤质选择 -->
+                    <div class="form-section">
+                        <h3>您的肤质类型</h3>
+                        <div class="skin-types">
+                            <div class="skin-type" data-type="dry">
+                                <div class="type-icon">🏜️</div>
+                                <div class="type-name">干性肌肤</div>
+                                <div class="type-desc">容易干燥、紧绷</div>
+                            </div>
+                            <div class="skin-type" data-type="oily">
+                                <div class="type-icon">💧</div>
+                                <div class="type-name">油性肌肤</div>
+                                <div class="type-desc">容易出油、毛孔粗大</div>
+                            </div>
+                            <div class="skin-type" data-type="combination">
+                                <div class="type-icon">🌓</div>
+                                <div class="type-name">混合性肌肤</div>
+                                <div class="type-desc">T区油、两颊干</div>
+                            </div>
+                            <div class="skin-type" data-type="sensitive">
+                                <div class="type-icon">🌸</div>
+                                <div class="type-name">敏感肌肤</div>
+                                <div class="type-desc">容易过敏、泛红</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 护肤目标 -->
+                    <div class="form-section">
+                        <h3>护肤目标 (可多选)</h3>
+                        <div class="skincare-goals">
+                            <div class="goal-tag" data-goal="moisturizing">保湿补水</div>
+                            <div class="goal-tag" data-goal="whitening">美白淡斑</div>
+                            <div class="goal-tag" data-goal="anti-aging">抗衰老</div>
+                            <div class="goal-tag" data-goal="acne">祛痘控油</div>
+                            <div class="goal-tag" data-goal="pore">收缩毛孔</div>
+                            <div class="goal-tag" data-goal="repair">修复舒缓</div>
+                            <div class="goal-tag" data-goal="sun-protection">防晒保护</div>
+                            <div class="goal-tag" data-goal="gentle">温和护理</div>
+                        </div>
+                    </div>
+
+                    <!-- 详细描述 -->
+                    <div class="form-section">
+                        <h3>详细描述 (可选)</h3>
+                        <textarea 
+                            class="needs-description" 
+                            placeholder="请详细描述您的肌肤状况和护肤需求，例如：&#10;&#10;我是25岁混合性肌肤，T区容易出油长痘，两颊偏干。最近换季肌肤有些敏感，希望找到一款温和的保湿产品，既能控制T区出油，又能给两颊补水..."
+                            rows="6"></textarea>
+                    </div>
+                </div>
+
+                <div class="step-actions">
+                    <button class="btn-prev btn-secondary">上一步</button>
+                    <button class="btn-analyze btn-primary">开始分析</button>
+                </div>
+            </div>
+
+            <!-- 步骤3: 分析结果 -->
+            <div class="step-content" id="step3">
+                <div class="analysis-loading" id="loading">
+                    <div class="loading-animation">
+                        <div class="loading-circle"></div>
+                        <div class="loading-circle"></div>
+                        <div class="loading-circle"></div>
+                    </div>
+                    <h3>AI正在分析中...</h3>
+                    <p>正在为您生成专业的成分分析报告</p>
+                    <div class="loading-progress">
+                        <div class="progress-bar"></div>
+                    </div>
+                </div>
+
+                <div class="analysis-result" id="result" style="display: none;">
+                    <!-- 分析结果将在这里显示 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/analyze.js"></script>
+</body>
+</html>
